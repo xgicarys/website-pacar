@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu Sayang ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffcce6, #e6f2ff);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ff80bf;
+        }
+        
+        h1 {
+            color: #ff3385;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+        
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .message-box {
+            background-color: #fff0f7;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ff80bf;
+            box-shadow: 0 5px 15px rgba(255, 128, 191, 0.1);
+        }
+        
+        .message-box p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .message-box .signature {
+            text-align: right;
+            font-style: italic;
+            color: #ff3385;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        
+        .face-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f8f9ff;
+            border-radius: 15px;
+        }
+        
+        .face-title {
+            color: #5a67d8;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .face {
+            width: 180px;
+            height: 180px;
+            background-color: #ffdd99;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .eyes {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: absolute;
+            top: 50px;
+        }
+        
+        .eye {
+            width: 30px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pupil {
+            width: 15px;
+            height: 15px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 7px;
+        }
+        
+        .mouth {
+            width: 80px;
+            height: 30px;
+            background-color: #ff6666;
+            border-radius: 0 0 40px 40px;
+            position: absolute;
+            bottom: 50px;
+            transition: all 0.5s ease;
+        }
+        
+        .mood-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .mood-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            background-color: #ffb3d9;
+            color: #99004d;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .mood-btn:hover {
+            background-color: #ff80bf;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mood-btn.active {
+            background-color: #ff3385;
+            color: white;
+        }
+        
+        .additional-message {
+            background-color: #e6f7ff;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #80d4ff;
+            margin-top: 10px;
+        }
+        
+        .additional-message h3 {
+            color: #0099cc;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+        
+        .heart {
+            color: #ff3385;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .gift-box {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .gift-btn {
+            background-color: #ff80bf;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .gift-btn:hover {
+            background-color: #ff3385;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(255, 51, 133, 0.3);
+        }
+        
+        .hidden-gift {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff0f7;
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gift-message {
+            font-style: italic;
+            color: #ff3385;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .mood-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .mood-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Untuk Kamu, Sayangku <span class="heart">❤️</span></h1>
+            <p class="subtitle">Pesan kecil untuk mengembalikan mood-mu yang lagi jelek</p>
+        </header>
+        
+        <div class="content">
+            <div class="message-box">
+                <p>Hai sayangku tercinta,</p>
+                
+                <p>Aku tahu pasti mood kamu lagi jelek karena sedang sakit. Aku turut sedih mendengarnya dan berharap cepat sembuh ya sayang. Tubuh yang sehat akan kembali dan mood yang baik akan menyertaimu lagi.</p>
+                
+                <p>Aku juga minta maaf ya karena ketiduran subuh tadi, jadi kita gak bisa telfonan pagi-pagi. Huhu, aku janji besok bakal bangun lebih awal biar kita bisa mulai hari bersama-sama meskipun lewat telepon.</p>
+                
+                <p>Ingat ya sayang, di balik awan mendung pasti ada matahari yang menunggu untuk bersinar. Begitu juga dengan sakit yang kamu rasakan sekarang, ini hanya sementara. Kamu kuat, kamu bisa melewati ini, dan aku selalu di sini untuk mendukungmu, meski dari jauh.</p>
+                
+                <p>Jangan lupa minum yang bisa meredakan sakit perutmu ya sayang semangat ok untuk hagi ini yayyy gambate.</p>
+                
+                <p class="signature">Dengan cinta,<br>Dari kekasihmu yang selalu memikirkanmu</p>
+            </div>
+            
+            <div class="face-container">
+                <h3 class="face-title">Ekspresi Wajah Hari Ini</h3>
+                <div class="face" id="face">
+                    <div class="eyes">
+                        <div class="eye">
+                            <div class="pupil"></div>
+                        </div>
+                        <div class="eye">
+                            <div class="pupil"></div>
+                        </div>
+                    </div>
+                    <div class="mouth" id="mouth"></div>
+                </div>
+                
+                <div class="mood-controls">
+                    <button class="mood-btn active" data-mood="happy">
+                        <i class="fas fa-smile"></i> Bahagia
+                    </button>
+                    <button class="mood-btn" data-mood="sad">
+                        <i class="fas fa-frown"></i> Sedih
+                    </button>
+                    <button class="mood-btn" data-mood="sick">
+                        <i class="fas fa-meh"></i> Sakit
+                    </button>
+                    <button class="mood-btn" data-mood="loved">
+                        <i class="fas fa-heart"></i> Dicintai
+                    </button>
+                </div>
+            </div>
+            
+            <div class="additional-message">
+                <h3><i class="fas fa-heartbeat"></i> Pesan Tambahan</h3>
+                <p>Aku selalu bersyukur memiliki kamu di hidupku. Meski hari ini kita tidak bisa berbicara pagi-pagi seperti biasa, aku berharap pesan ini bisa menghiburmu sedikit. Ingat, aku selalu ada untukmu, baik di saat senang maupun susah.</p>
+                <p>Kalau ada apa-apa jangan ragu telfon aku ya sayang love u teruss muach.</p>
+            </div>
+            
+            <div class="gift-box">
+                <button class="gift-btn" id="giftBtn">
+                    <i class="fas fa-gift"></i> Klik untuk Hadiah Virtual
+                </button>
+                <div class="hidden-gift" id="hiddenGift">
+                    <h3><i class="fas fa-star"></i> Hadiah Virtual untuk Kamu!</h3>
+                    <p>Ini adalah pelukan virtual terhangat dariku untukmu sayang! <span class="heart">❤️</span></p>
+                    <p>Ditambah dengan ciuman di kening dan usapan lembut di kepala biar sakitnya cepat hilang.</p>
+                    <p class="gift-message">"Setiap kali kamu merasa tidak enak badan, ingat bahwa ada seseorang di sini yang mencintaimu lebih dari apapun dan berdoa untuk kesembuhanmu setiap saat."</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Dibuat dengan <span class="heart">❤️</span> khusus untuk kamu | Pesan ini akan selalu tersedia kapanpun kamu butuh semangat</p>
+            <p><i class="far fa-copyright"></i> 2023 - Cinta Kita</p>
+        </footer>
+    </div>
+
+    <script>
+        // Mengubah ekspresi wajah berdasarkan mood
+        document.querySelectorAll('.mood-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Hapus kelas active dari semua tombol
+                document.querySelectorAll('.mood-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Tambahkan kelas active ke tombol yang diklik
+                this.classList.add('active');
+                
+                // Dapatkan nilai mood
+                const mood = this.getAttribute('data-mood');
+                const mouth = document.getElementById('mouth');
+                const face = document.getElementById('face');
+                
+                // Ubah bentuk mulut berdasarkan mood
+                switch(mood) {
+                    case 'happy':
+                        mouth.style.height = '40px';
+                        mouth.style.borderRadius = '0 0 40px 40px';
+                        mouth.style.backgroundColor = '#ff6666';
+                        face.style.backgroundColor = '#ffdd99';
+                        break;
+                    case 'sad':
+                        mouth.style.height = '20px';
+                        mouth.style.borderRadius = '40px 40px 0 0';
+                        mouth.style.backgroundColor = '#6666ff';
+                        face.style.backgroundColor = '#ccddff';
+                        break;
+                    case 'sick':
+                        mouth.style.height = '15px';
+                        mouth.style.width = '60px';
+                        mouth.style.borderRadius = '10px';
+                        mouth.style.backgroundColor = '#99cc99';
+                        face.style.backgroundColor = '#e6ffe6';
+                        break;
+                    case 'loved':
+                        mouth.style.height = '35px';
+                        mouth.style.width = '60px';
+                        mouth.style.borderRadius = '50%';
+                        mouth.style.backgroundColor = '#ff3385';
+                        face.style.backgroundColor = '#ffcce6';
+                        break;
+                }
+            });
+        });
+        
+        // Menampilkan hadiah virtual
+        document.getElementById('giftBtn').addEventListener('click', function() {
+            const gift = document.getElementById('hiddenGift');
+            const isHidden = gift.style.display === 'none' || gift.style.display === '';
+            
+            if (isHidden) {
+                gift.style.display = 'block';
+                this.innerHTML = '<i class="fas fa-box-open"></i> Tutup Hadiah';
+            } else {
+                gift.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-gift"></i> Klik untuk Hadiah Virtual';
+            }
+        });
+        
+        // Animasi mata (pupil mengikuti mouse)
+        document.addEventListener('mousemove', (e) => {
+            const eyes = document.querySelectorAll('.eye');
+            const pupils = document.querySelectorAll('.pupil');
+            
+            eyes.forEach((eye, index) => {
+                // Dapatkan posisi mata
+                const eyeRect = eye.getBoundingClientRect();
+                const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+                const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+                
+                // Hitung sudut antara mata dan kursor
+                const angle = Math.atan2(e.clientY - eyeCenterY, e.clientX - eyeCenterX);
+                
+                // Hitung posisi pupil (dibatasi agar tidak keluar dari mata)
+                const pupilDistance = 5;
+                const pupilX = Math.cos(angle) * pupilDistance;
+                const pupilY = Math.sin(angle) * pupilDistance;
+                
+                // Terapkan posisi pupil
+                pupils[index].style.transform = `translate(${pupilX}px, ${pupilY}px)`;
+            });
+        });
+        
+        // Tambahkan efek ketikan untuk pesan utama
+        window.addEventListener('load', function() {
+            const messageBox = document.querySelector('.message-box');
+            messageBox.style.animation = 'fadeIn 1s ease';
+            
+            // Tambahkan efek kedip pada hati di judul
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach(heart => {
+                setInterval(() => {
+                    heart.style.opacity = heart.style.opacity === '0.7' ? '1' : '0.7';
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>
